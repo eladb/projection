@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projection · Control</title>
+  <link rel="stylesheet" href="/src/control.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <header>
+      <h1>Projection</h1>
+      <span id="stage-status" class="pill">stage: offline</span>
+    </header>
+    <section>
+      <button id="open-stage" class="primary">Open stage window</button>
+      <button id="fs-stage" class="wide">⛶ Make stage fullscreen</button>
+      <p class="hint" id="fs-hint">Opens on the projector if Chrome can see it (allow the window-management prompt). Then press <b>Make stage fullscreen</b>, which hides the macOS menu bar on the projector.</p>
+    </section>
+    <section id="presets">
+      <div class="row">
+        <h2>Presets</h2>
+        <span id="preset-current" class="hint"></span>
+      </div>
+      <div class="row preset-save">
+        <input id="preset-name" placeholder="Name, e.g. Living room wall" />
+        <button id="preset-save">Save</button>
+      </div>
+      <ul id="preset-list"></ul>
+      <p class="hint" id="preset-hint">Saves every surface: corners, effect, image/video and sliders. Files go in the project's <code>presets/</code> folder.</p>
+    </section>
+    <section>
+      <div class="row">
+        <h2>Surfaces</h2>
+        <button id="add-surface" title="Add surface (N)">+ Add</button>
+      </div>
+      <ul id="surface-list"></ul>
+    </section>
+    <section id="surface-editor"></section>
+    <section>
+      <h2>Stage</h2>
+      <label class="check"><input type="checkbox" id="show-handles" /> Show corner markers on stage (H)</label>
+      <label class="check"><input type="checkbox" id="all-grid" /> Force calibration grid on all surfaces (G)</label>
+    </section>
+    <section id="creatures-panel">
+      <div class="row">
+        <h2>Creatures</h2>
+        <button id="cr-restart" title="Start the story again from the beginning">⟲ Restart</button>
+      </div>
+      <label class="check"><input type="checkbox" id="cr-on" /> Show creatures (C)</label>
+      <label>Walking order
+        <select id="cr-path">
+          <option value="snake-r">Snake, starting top-right (Hebrew)</option>
+          <option value="snake-l">Snake, starting top-left</option>
+          <option value="rtl">Right → left</option>
+          <option value="ltr">Left → right</option>
+          <option value="list">Surface list order</option>
+        </select>
+      </label>
+      <div id="cr-cast"></div>
+      <div class="slider"><span>Size</span><input type="range" id="cr-size" min="0.4" max="2" step="0.05" /><output id="cr-size-out"></output></div>
+      <div class="slider"><span>Speed</span><input type="range" id="cr-speed" min="0.25" max="3" step="0.05" /><output id="cr-speed-out"></output></div>
+      <p class="hint">The numbers on the preview show the order. Thin strips are skipped, and you can untick "Creatures visit" on any surface to skip it too.</p>
+    </section>
+    <section class="keys">
+      <h2>Keys</h2>
+      <p><kbd>1</kbd>–<kbd>4</kbd> select corner · <kbd>Tab</kbd> next surface</p>
+      <p><kbd>←↑→↓</kbd> nudge 1 px · <kbd>⇧</kbd> 10 px · <kbd>⌥</kbd> 0.25 px</p>
+      <p>Drag inside a quad with <kbd>⇧</kbd> to move the whole surface</p>
+    </section>
+  </aside>
+  <main id="main">
+    <div id="stage-wrap">
+      <div id="preview"></div>
+      <div id="stage-size" class="hint"></div>
+    </div>
+    <div id="gallery">
+      <div class="gallery-head">
+        <h2>Effects</h2>
+        <span class="hint">Click to apply to the selected surface · <kbd>⇧</kbd>-click to apply to all</span>
+        <button id="fx-random" title="Give every surface a random effect">🎲 Random on all</button>
+      </div>
+      <div id="fx-grid"></div>
+    </div>
+  </main>
+  <script type="module" src="/src/control.ts"></script>
+</body>
+</html>

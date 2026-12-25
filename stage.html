@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Projection · Stage</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: crosshair; }
+    body.fs { cursor: none; }
+    #stage { position: absolute; inset: 0; }
+    #hint {
+      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      font: 600 22px/1.4 -apple-system, system-ui, sans-serif; color: #fff; text-align: center;
+      background: rgba(0,0,0,.75); border: 2px solid #00e5ff; border-radius: 14px; padding: 18px 28px;
+      pointer-events: none; transition: opacity .4s; z-index: 1000;
+    }
+    :fullscreen #hint, body.fs #hint { opacity: 0; }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="hint">Click anywhere to go fullscreen<br><small style="font-weight:400;color:#aaa">or press F · Esc to exit</small></div>
+  <script type="module" src="/src/stage.ts"></script>
+</body>
+</html>
